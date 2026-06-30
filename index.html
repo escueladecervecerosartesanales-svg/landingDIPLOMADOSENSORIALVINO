@@ -244,7 +244,6 @@
         }
         .toast.show { transform: translateY(0); }
 
-        /* Countdown */
         .countdown-container {
             background: linear-gradient(135deg, rgba(139, 26, 43, 0.12), rgba(5, 5, 5, 0.9));
             border: 1px solid rgba(139, 26, 43, 0.25);
@@ -320,7 +319,6 @@
             padding: 1rem 0;
         }
 
-        /* Bank data */
         .bank-data-card {
             background: rgba(255,255,255,0.02);
             border: 1px solid rgba(255,255,255,0.06);
@@ -371,6 +369,30 @@
         }
         .pulse-urgent { animation: pulse-urgent 2s ease-in-out infinite; }
 
+        /* Price breakdown */
+        .price-breakdown {
+            background: rgba(0,0,0,0.4);
+            border: 1px solid rgba(255,255,255,0.05);
+            border-radius: 1rem;
+            overflow: hidden;
+        }
+        .price-row {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1rem 1.5rem;
+            border-bottom: 1px solid rgba(255,255,255,0.04);
+        }
+        .price-row:last-child { border-bottom: none; }
+        .price-row-total {
+            display: flex;
+            justify-content: space-between;
+            align-items: center;
+            padding: 1.25rem 1.5rem;
+            background: linear-gradient(135deg, rgba(139,26,43,0.1), rgba(212,165,116,0.05));
+            border-top: 1px solid rgba(139,26,43,0.2);
+        }
+
         @media (max-width: 1024px) {
             :root { --section-spacing: 80px; }
             .btn-beam .btn-inner, .btn-primary, .btn-whatsapp { padding: 1rem 2rem; font-size: 0.875rem; }
@@ -380,6 +402,8 @@
             .countdown-number { font-size: 1.75rem; }
             .countdown-box { min-width: 65px; padding: 1rem 0.5rem; }
             .bank-data-row { flex-direction: column; align-items: flex-start; gap: 0.35rem; }
+            .price-row { flex-direction: column; align-items: flex-start; gap: 0.25rem; }
+            .price-row-total { flex-direction: column; align-items: flex-start; gap: 0.25rem; }
         }
     </style>
 </head>
@@ -1039,11 +1063,49 @@
             <!-- Price Card -->
             <div class="reveal delay-100 card !rounded-2xl !p-10 md:!p-14 mb-8" style="border-color: rgba(139,26,43,0.2); background: linear-gradient(135deg, rgba(139,26,43,0.08), rgba(212,165,116,0.03));">
                 <div class="text-center mb-8">
-                    <div class="text-xs uppercase tracking-widest text-white/40 mb-3">Inscripción</div>
-                    <div class="price-highlight inline-block">
-                        <span class="text-6xl md:text-7xl font-light" style="background: linear-gradient(135deg, #D4A574, #fff); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">$120</span>
+                    <div class="text-xs uppercase tracking-widest text-white/40 mb-3">Costo del Diplomado</div>
+
+                    <!-- Inscripción -->
+                    <div class="mb-6">
+                        <span class="text-sm text-white/40 block mb-1">Inscripción</span>
+                        <div class="price-highlight inline-block">
+                            <span class="text-5xl md:text-6xl font-light" style="background: linear-gradient(135deg, #D4A574, #fff); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">$120</span>
+                        </div>
+                        <span class="text-lg text-white/50 ml-1">MXN</span>
+                        <span class="text-xs text-white/30 block mt-1">pago único</span>
                     </div>
-                    <span class="text-xl text-white/50 ml-2">MXN</span>
+
+                    <div class="flex items-center justify-center gap-3 mb-6">
+                        <div class="h-px flex-1 max-w-[80px]" style="background: linear-gradient(90deg, transparent, rgba(255,255,255,0.1));"></div>
+                        <span class="text-xs uppercase tracking-widest text-white/20">más</span>
+                        <div class="h-px flex-1 max-w-[80px]" style="background: linear-gradient(90deg, rgba(255,255,255,0.1), transparent);"></div>
+                    </div>
+
+                    <!-- Mensualidad -->
+                    <div class="mb-8">
+                        <span class="text-sm text-white/40 block mb-1">Mensualidad</span>
+                        <div class="price-highlight inline-block">
+                            <span class="text-5xl md:text-6xl font-light" style="background: linear-gradient(135deg, #D4A574, #fff); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">$1,200</span>
+                        </div>
+                        <span class="text-lg text-white/50 ml-1">MXN</span>
+                        <span class="text-xs text-white/30 block mt-1">al mes durante 6 meses</span>
+                    </div>
+
+                    <!-- Breakdown table -->
+                    <div class="price-breakdown max-w-sm mx-auto mb-8">
+                        <div class="price-row">
+                            <span class="text-sm text-white/50">Inscripción (pago único)</span>
+                            <span class="text-sm text-white/80 font-medium">$120</span>
+                        </div>
+                        <div class="price-row">
+                            <span class="text-sm text-white/50">6 mensualidades × $1,200</span>
+                            <span class="text-sm text-white/80 font-medium">$7,200</span>
+                        </div>
+                        <div class="price-row-total">
+                            <span class="text-sm text-white/70 font-medium uppercase tracking-wider">Total del diplomado</span>
+                            <span class="text-2xl font-light" style="background: linear-gradient(135deg, #D4A574, #fff); -webkit-background-clip: text; -webkit-text-fill-color: transparent; background-clip: text;">$7,320</span>
+                        </div>
+                    </div>
                 </div>
 
                 <div class="grid grid-cols-1 sm:grid-cols-2 gap-4 mb-8 text-left max-w-md mx-auto">
@@ -1207,6 +1269,10 @@
                             6 meses • 12 sesiones
                         </div>
                         <div class="flex items-center gap-2 text-sm text-white/50">
+                            <iconify-icon icon="solar:wallet-money-linear" style="font-size: 0.9rem; color: rgba(139,26,43,0.7);"></iconify-icon>
+                            $120 inscripción + $1,200/mes
+                        </div>
+                        <div class="flex items-center gap-2 text-sm text-white/50">
                             <iconify-icon icon="solar:monitor-smartphone-linear" style="font-size: 0.9rem; color: rgba(139,26,43,0.7);"></iconify-icon>
                             Online en vivo o grabado
                         </div>
@@ -1313,7 +1379,6 @@
                     btn.innerHTML = '<iconify-icon icon="solar:copy-linear" style="font-size: 0.8rem;"></iconify-icon> Copiar';
                 }, 2500);
             }).catch(() => {
-                // Fallback
                 const ta = document.createElement('textarea');
                 ta.value = text;
                 ta.style.position = 'fixed';
